@@ -33,60 +33,91 @@
     gtag('config', 'G-ME0PPB0SLN');
   </script>
 </head>
-<body>
+<body data-section="home">
 
-  <div class="layout">
-    <aside class="sidebar">
-      <h1 class="visually-hidden">Paul Menard — Software Developer - CodeHooligans</h1>
-      <img src="assets/codehooligans-header.png" alt="CodeHooligans — I'm the Devil in the Code!" class="banner">
-      <div class="banner-bar"></div>
+  <header class="masthead">
+    <h1 class="visually-hidden">Paul Menard — Software Developer - CodeHooligans</h1>
+    <div class="banner-band">
+      <img src="assets/codehooligans-banner.png" alt="CodeHooligans — I'm the Devil in the Code!" class="banner" width="801" height="200">
+    </div>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#story" data-nav="story">The Story</a>
+      <a href="#reality" data-nav="reality">The Reality</a>
+      <a href="#enjoy" data-nav="enjoy">What I Enjoy</a>
+    </nav>
+  </header>
 
-      <details class="contact-toggle">
-        <summary class="contact-summary">Contact</summary>
-        <nav class="contact">
-          <a class="button" href="https://www.linkedin.com/in/pmenard/" target="_blank" rel="noopener">
-            LinkedIn
-          </a>
-          <a class="button" href="https://github.com/codehooligans" target="_blank" rel="noopener">
-            GitHub
-          </a>
-          <a class="button button--secondary" id="email-link" href="#">
-            Email
-          </a>
-        </nav>
-      </details>
-    </aside>
+  <main class="main">
+    <section class="section" id="home" data-section="home">
+      <h2 tabindex="-1">The TL;DR</h2>
+      <p>I’ve spent 30 years building things that work and fixing things that don’t, at startups, at agencies, and at 2 a.m. when production had other plans. Lately I’m putting AI to work inside existing systems, and being honest about where it doesn’t belong. In my spare time I make small games in Godot, and one of these days I’ll actually ship one. Next up: an engineering or support leadership role with people who care.</p>
 
-    <main class="main">
-      <section class="about">
-        <h2>The Story (The Short Version)</h2>
+      <nav class="contact" aria-label="Contact">
+        <a class="button" href="https://www.linkedin.com/in/pmenard/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="button" href="https://github.com/codehooligans" target="_blank" rel="noopener">GitHub</a>
+        <a class="button button--secondary email-link" href="#">Email</a>
+      </nav>
 
-        <p>I used to have a blog here. After a while, I got tired of managing the CMS, updating plugins, fixing security issues, and paying for hosting on a site I no longer updated. So, I took it down and replaced it with this simple one-page site.</p>
-        <p>I’m a software developer looking for my next role. For over 30 years, I’ve built things that work, fixed things that don’t, and kept my tools as simple as possible. I also spend a lot of time on side projects and hobbies that aren’t about making money.</p>
+      <a class="next-link" href="#story">Read the long version &rarr;</a>
+    </section>
 
-        <h2>What I Actually Enjoy</h2>
-        
-        <p><strong>Building, Breaking, & Fixing Things:</strong> I get real satisfaction from solving problems, whether I’m making a prototype or fixing a bug. It could be a broken customer workflow, a plugin issue, or a game mechanic. The size of the problem doesn’t matter, but what matters is finding a solution.</p>
-        <p><strong>AI & Experimentation:</strong> Like many developers, I try to keep up with new AI tools. I build workflows that bring AI inside existing systems and try to tell what’s actually useful from what’s just hype. I’m especially interested in how automation and human originality meet, and how AI can take care of the boring parts so people can focus on real problems.</p>
-        <p><strong>Games & Game Development:</strong> I’ve been playing games since the 80s. Now, I use some of my free time to tinker with the Godot engine, building small game prototypes, and learning more about game design concepts as a hobby. I also help indie developers by playtesting their games.</p>
-        <p><strong>Simplicity:</strong> I try to avoid making things more complicated than they need to be. That’s why this site uses static HTML, why I like lightweight tools that do one job well, and why I want to understand how a system works instead of just accepting the defaults.</p>
-        <p><strong>Helping Others:</strong> I often join online tech communities to answer questions, help fix errors, and support people starting new projects. I don’t do this for money. I just like explaining things clearly, solving tricky problems, or helping someone see an issue in a new way.</p>
+    <section class="section" id="story" data-section="story">
+      <h2 tabindex="-1">The Story</h2>
 
-        <h2>The Reality</h2>
-        
-        <p>I’ve worked at startups, spent 18 years in agencies with different clients, and held support leadership roles at several companies. Over the years, I’ve written many knowledge base articles, handled thousands of support tickets, and fixed tough system issues in the middle of the night.</p>
-        <p>But this site isn’t a resume. I’d rather spend a Saturday coding an app idea, learning a new game dev trick in Godot, or playtesting a friend’s build than updating my LinkedIn profile. I like to think deeply about technical problems, value being real, and enjoy working with people who care about building real solutions.</p>
-        
-        <h2>The TL;DR</h2>
-        
-        <p>I build and repair systems. I’m really curious about AI, game design, and how software works under the hood. I’m looking for my next engineering or support leadership role. I want to work somewhere meaningful with people who care. Mostly, I just want to keep learning, stay curious, and maybe release a game one day.<br />:)</p>
-      </section>
+      <p>This domain has been around since 2003. For most of that time it was a WordPress blog, and for the last stretch, a WordPress blog I’d stopped writing for. I was still updating plugins, patching security holes, and paying for hosting on a site that wasn’t saying anything new.</p>
+      <p>So I tore it down and built this instead: a few static files, no CMS, nothing to patch. It’s the same instinct I bring to work. Keep the tools simple, know how they actually work, and spend the time on the problem instead of the plumbing.</p>
 
-      <footer class="footer">
-        <p>&copy; 2003&ndash;<span id="copyright-year">2026</span> codehooligans.com</p>
-      </footer>
-    </main>
-  </div>
+      <a class="next-link" href="#reality">Next: The Reality &rarr;</a>
+    </section>
+
+    <section class="section" id="reality" data-section="reality">
+      <h2 tabindex="-1">The Reality</h2>
+
+      <p>The day job, for the record: startups, 18 years of agency work across a long list of clients, and support leadership roles at several companies. Along the way I’ve written plenty of knowledge base articles, closed thousands of support tickets, and learned that the clearest explanation usually beats the cleverest fix.</p>
+      <p>But this site isn’t a resume. The dates and titles are on <a href="https://www.linkedin.com/in/pmenard/" target="_blank" rel="noopener">LinkedIn</a>. I’d rather spend my free time chasing an app idea than polishing a profile. What I want next is simple: hard technical problems, and people who’d rather fix the problem than just close the ticket.</p>
+
+      <a class="next-link" href="#enjoy">Next: What I Enjoy &rarr;</a>
+    </section>
+
+    <section class="section" id="enjoy" data-section="enjoy">
+      <h2 tabindex="-1">What I Actually Enjoy</h2>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Building, Breaking, &amp; Fixing Things</h3>
+          <p>I get real satisfaction from solving problems, whether I’m making a prototype or fixing a bug. It could be a broken customer workflow, a plugin issue, or a game mechanic. The size of the problem doesn’t matter; finding the fix does.</p>
+        </article>
+        <article class="card">
+          <h3>AI &amp; Experimentation</h3>
+          <p>I build workflows that bring AI into existing systems and figure out what’s actually useful versus what’s just hype. I’m especially interested in where automation and human originality meet, and how AI can handle the boring, repetitive parts so people can focus on real problems.</p>
+        </article>
+        <article class="card">
+          <h3>Games &amp; Game Development</h3>
+          <p>I’ve been playing games since the 80s. These days I tinker with the Godot engine, building small prototypes and learning game design as a hobby. I also help indie developers by playtesting their games.</p>
+        </article>
+        <article class="card">
+          <h3>Simplicity</h3>
+          <p>I don’t make things more complicated than they need to be. I like lightweight tools that do one job well, and I’d rather understand how a system works than accept its defaults.</p>
+        </article>
+        <article class="card">
+          <h3>Helping Others</h3>
+          <p>I hang out in online tech communities answering questions, untangling errors, and helping people get new projects off the ground. Nobody pays me for it. I just like explaining things clearly and helping someone see a problem from a new angle.</p>
+        </article>
+      </div>
+
+      <a class="next-link" href="#home">Back to the TL;DR &rarr;</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-links" aria-label="Contact">
+      <a href="https://www.linkedin.com/in/pmenard/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/codehooligans" target="_blank" rel="noopener">GitHub</a>
+      <a class="email-link" href="#">Email</a>
+    </nav>
+    <p>&copy; 2003&ndash;<span id="copyright-year">2026</span> codehooligans.com</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>

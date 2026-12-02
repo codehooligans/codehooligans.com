@@ -2,11 +2,81 @@
   --black: #0b0b0c;
   --black-soft: #161617;
   --red: #9e0300;
+  --red-dark: #4c0000;
   --orange: #f7941d;
   --white: #f2f0ee;
   --gray: #9a9a9a;
   --gray-light: #e2dfdc;
-  --sidebar-width: 280px;
+  --paper: #f6efe4;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-serif: Charter, "Bitstream Charter", "Iowan Old Style", Georgia, Cambria, serif;
+  --font-condensed: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", var(--font-sans);
+}
+
+/* Each section supplies its own theme. Switching sections swaps the
+   data-section value on <body>, and everything below reads these tokens. */
+body,
+body[data-section="home"] {
+  --page-bg: var(--white);
+  --text: var(--black-soft);
+  --heading: var(--red);
+  --link: var(--red);
+  --band-bg: linear-gradient(90deg, var(--red-dark) 0%, var(--red) 50%, var(--red-dark) 100%);
+  --bar: var(--orange);
+  --nav-bg: var(--black);
+  --nav-text: var(--gray-light);
+  --nav-active: var(--orange);
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --heading-transform: none;
+  --banner-filter: none;
+}
+
+body[data-section="story"] {
+  --page-bg: var(--paper);
+  --text: #2a2522;
+  --heading: var(--red);
+  --link: var(--red);
+  --band-bg: linear-gradient(90deg, #1c0000 0%, #6b0000 50%, #1c0000 100%);
+  --bar: var(--red);
+  --nav-bg: #1c0000;
+  --nav-text: var(--paper);
+  --nav-active: var(--orange);
+  --font-body: var(--font-serif);
+  --font-heading: var(--font-serif);
+  --banner-filter: saturate(0.7) brightness(0.85);
+}
+
+body[data-section="enjoy"] {
+  --page-bg: var(--black);
+  --text: var(--gray-light);
+  --heading: var(--orange);
+  --link: var(--orange);
+  --band-bg: linear-gradient(90deg, #c84a0a 0%, #8a0000 30%, #8a0000 70%, #c84a0a 100%);
+  --bar: var(--orange);
+  --nav-bg: var(--black-soft);
+  --nav-text: var(--gray);
+  --nav-active: var(--orange);
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-sans);
+  --banner-filter: saturate(1.2);
+}
+
+body[data-section="reality"] {
+  --page-bg: var(--gray-light);
+  --text: var(--black);
+  --heading: var(--black);
+  --link: var(--red);
+  --band-bg: linear-gradient(90deg, var(--black) 0%, var(--red-dark) 50%, var(--black) 100%);
+  --bar: var(--black);
+  --nav-bg: var(--red);
+  --nav-text: #f0c9c8;
+  --nav-active: var(--white);
+  --font-body: var(--font-sans);
+  --font-heading: var(--font-condensed);
+  --heading-transform: uppercase;
+  --banner-filter: grayscale(0.35) contrast(1.1);
 }
 
 * {
@@ -31,96 +101,221 @@ html, body {
 }
 
 body {
-  background: var(--black);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  line-height: 1.6;
-}
-
-.layout {
-  display: flex;
-  min-height: 100vh;
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.sidebar {
-  width: var(--sidebar-width);
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  padding: 0 0 2rem;
-  background: linear-gradient(to bottom, #4c0000 0%, #9e0300 100%);
-  border-right: 2px solid var(--orange);
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Masthead ---------- */
+
+.banner-band {
+  background: var(--band-bg);
+  border-bottom: 3px solid var(--bar);
+  transition: border-color 0.3s ease;
 }
 
 .banner {
   display: block;
   width: 100%;
+  max-width: 801px;
   height: auto;
+  margin: 0 auto;
+  filter: var(--banner-filter);
+  /* Fade the image's left/right edges into the band so it reads as one strip. */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%);
+  transition: filter 0.3s ease;
 }
 
-.banner-bar {
-  height: 3px;
-  background: var(--orange);
-}
-
-.sidebar .contact-toggle {
-  margin-top: 2rem;
-  padding: 0 1.5rem;
-}
-
-.sidebar .contact {
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0 1rem;
+  background: var(--nav-bg);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: background-color 0.3s ease;
 }
 
-.contact-summary {
-  display: none;
+.masthead {
+  display: contents;
 }
+
+.site-nav a {
+  flex-shrink: 0;
+  padding: 0.85rem 1rem;
+  color: var(--nav-text);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current="page"] {
+  color: var(--nav-active);
+  border-bottom-color: var(--nav-active);
+}
+
+/* ---------- Main ---------- */
 
 .main {
   flex: 1;
-  background: var(--white);
-  display: flex;
-  flex-direction: column;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
 }
 
-.about {
-  flex: 1;
-  padding: 3rem 2.5rem;
-  display: flex;
-  flex-direction: column;
+.section {
+  animation: section-in 0.35s ease;
 }
 
-.about p {
-  margin: 0 0 1.1rem 0;
-  color: var(--black-soft);
+/* Without JS every section stays visible, stacked like a normal long page. */
+.section + .section {
+  margin-top: 4rem;
 }
 
-.about p:last-child {
-  margin-bottom: 0;
+.js .section + .section {
+  margin-top: 0;
 }
 
-.footer {
-  background: var(--gray-light);
-  padding: 1.25rem 2.5rem;
+@keyframes section-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section { animation: none; }
+  body, .banner, .banner-band, .site-nav { transition: none; }
+}
+
+.section h2 {
+  margin: 0 0 1.5rem;
+  color: var(--heading);
+  font-family: var(--font-heading);
+  text-transform: var(--heading-transform);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  line-height: 1.2;
+  outline: none;
+}
+
+.section p {
+  margin: 0 0 1.1rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.section p a {
+  color: var(--link);
+  font-weight: 600;
+  text-underline-offset: 0.15em;
+}
+
+.section p a:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Home's paragraphs are the intro, so they run larger than other sections. */
+#home p {
+  font-size: clamp(1.15rem, 2.6vw, 1.35rem);
+  line-height: 1.55;
+}
+
+/* Story reads like a page out of a book. */
+body[data-section="story"] .section p {
+  font-size: 1.15rem;
+  line-height: 1.75;
+}
+
+body[data-section="story"] #story > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.1em 0 0;
   color: var(--red);
-  font-size: 0.85rem;
-  text-align: center;
+  font-size: 3.6em;
+  line-height: 0.8;
+  font-weight: 700;
 }
 
-.footer p {
+/* Enjoy: cards, like a character-select screen. */
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  padding: 1.25rem 1.4rem;
+  background: var(--black-soft);
+  border-left: 4px solid var(--red);
+  border-radius: 4px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  border-left-color: var(--orange);
+  transform: translateX(3px);
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  color: var(--white);
+  font-size: 1.1rem;
+}
+
+.card p {
   margin: 0;
+  color: var(--gray-light);
+}
+
+/* Reality: blunt, condensed, a heavy rule under the heading. */
+body[data-section="reality"] .section h2 {
+  font-size: clamp(2rem, 6vw, 3rem);
+  letter-spacing: 0.02em;
+  padding-bottom: 0.5rem;
+  border-bottom: 6px solid var(--red);
+}
+
+.next-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--link);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid currentColor;
+}
+
+.next-link:hover {
+  border-bottom-color: transparent;
+}
+
+/* ---------- Contact ---------- */
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2rem 0 0.5rem;
 }
 
 .button {
-  display: block;
-  width: 100%;
+  flex: 1 1 8rem;
   padding: 0.65rem 1.4rem;
   border-radius: 4px;
   text-decoration: none;
   text-align: center;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.95rem;
   background: var(--red);
@@ -137,69 +332,55 @@ body {
 
 .button--secondary {
   background: transparent;
-  color: var(--orange);
-  border: 1px solid var(--orange);
+  color: var(--red);
+  border: 1px solid var(--red);
 }
 
-.button--secondary:hover {
-  background: var(--orange);
-  color: var(--black);
-  border-color: var(--orange);
+/* ---------- Footer ---------- */
+
+.footer {
+  padding: 1.5rem 1.5rem 2rem;
+  background: var(--nav-bg);
+  color: var(--nav-text);
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  text-align: center;
+  transition: background-color 0.3s ease;
 }
 
-@media (max-width: 700px) {
-  .layout {
-    flex-direction: column;
+.footer p {
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer-links a {
+  color: var(--nav-active);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 520px) {
+  .site-nav {
+    justify-content: flex-start;
+    padding: 0 0.5rem;
   }
 
-  .sidebar {
-    width: 100%;
-    border-right: none;
-    border-bottom: 2px solid var(--orange);
+  .site-nav a {
+    padding: 0.75rem 0.7rem;
+    font-size: 0.9rem;
   }
 
-  .banner {
-    max-width: 320px;
-    margin: 0 auto;
-  }
-
-  .contact-toggle {
-    text-align: center;
-  }
-
-  .contact-summary {
-    display: inline-block;
-    cursor: pointer;
-    padding: 0.5rem 1.25rem;
-    border-radius: 4px;
-    border: 1px solid var(--orange);
-    color: var(--orange);
-    font-weight: 600;
-    font-size: 0.95rem;
-    list-style: none;
-  }
-
-  .contact-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .contact-summary::after {
-    content: " \25BE";
-  }
-
-  .contact-toggle[open] .contact-summary::after {
-    content: " \25B4";
-  }
-
-  .contact-toggle[open] .contact {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 0.75rem;
-  }
-
-  .contact-toggle .contact .button {
-    width: auto;
-    flex: 1 1 auto;
+  .main {
+    padding: 2rem 1rem 3rem;
   }
 }
